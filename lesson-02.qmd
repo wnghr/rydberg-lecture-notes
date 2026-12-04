@@ -1,0 +1,854 @@
+---
+title: "第二讲：电子自旋与角动量耦合"
+---
+
+**建议学习时间：40 分钟。** 本讲从铷原子的 D1、D2 谱线出发，理解电子角动量和精细结构。
+
+## 1\. 今天要理解的实验现象
+
+以铷原子的 D1、D2 谱线为例。
+
+![铷 D1、D2 能级图](assets/figure-1.svg){width="340px"}
+
+铷原子 D1、D2 跃迁。波长为近似值，能级间距不按实际比例绘制，暂不考虑超精细结构。
+
+如果只使用上一讲的理论，两个 5P 态具有相同的主量子数和轨道角动量量子数：
+
+$$
+n=5,\qquad l=1.
+$$
+
+但它们实际上具有不同的能量。
+
+要解释这种分裂，必须引入电子自旋以及自旋与轨道角动量之间的相互作用。
+
+## 2\. 自旋：电子内部的二维量子自由度
+
+### 2.1 从线性代数出发
+
+你已经熟悉波函数以及量子态的线性叠加。现在考虑一个最简单的二维复线性空间：
+
+$$
+\mathcal H_s=\mathbb C^2.
+$$
+
+选取两个正交归一基矢：
+
+$$
+|\uparrow\rangle=
+\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+|\downarrow\rangle=
+\begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
+任意归一化的纯自旋态可以表示为
+
+$$
+|\chi\rangle
+=a|\uparrow\rangle+b|\downarrow\rangle
+=\begin{pmatrix}a\\b\end{pmatrix},
+$$
+
+其中
+
+$$
+|a|^2+|b|^2=1.
+$$
+
+电子自旋是一个内禀量子自由度，不是电子作为经典小球绕自身轴线旋转。
+
+与上一讲的轨道角动量不同，自旋不需要通过空间波函数的角向运动来定义。
+
+### 2.2 Pauli 矩阵与自旋算符
+
+在上述基底下，定义三个 Pauli 矩阵：
+
+$$
+\sigma_x=
+\begin{pmatrix}
+0&1\\1&0
+\end{pmatrix},
+$$
+
+$$
+\sigma_y=
+\begin{pmatrix}
+0&-i\\i&0
+\end{pmatrix},
+\qquad
+\sigma_z=
+\begin{pmatrix}
+1&0\\0&-1
+\end{pmatrix}.
+$$
+
+电子的自旋角动量算符为
+
+$$
+\boxed{
+\hat S_i=\frac{\hbar}{2}\sigma_i.
+}
+$$
+
+为什么说它也是角动量？
+
+我们直接计算矩阵乘积：
+
+$$
+\sigma_x\sigma_y=
+\begin{pmatrix}
+i&0\\0&-i
+\end{pmatrix}
+=i\sigma_z,
+$$
+
+$$
+\sigma_y\sigma_x=-i\sigma_z.
+$$
+
+因此
+
+$$
+[\sigma_x,\sigma_y]=2i\sigma_z.
+$$
+
+进而得到
+
+$$
+\begin{aligned}
+[\hat S_x,\hat S_y]
+&=\frac{\hbar^2}{4}
+[\sigma_x,\sigma_y]\\
+&=\frac{i\hbar^2}{2}\sigma_z\\
+&=i\hbar\hat S_z.
+\end{aligned}
+$$
+
+也就是说，
+
+$$
+\boxed{
+[\hat S_i,\hat S_j]
+=i\hbar\varepsilon_{ijk}\hat S_k.
+}
+$$
+
+它与轨道角动量具有完全相同的角动量对易代数。
+
+这是我们将自旋视为角动量的数学依据。
+
+### 2.3 为什么电子是自旋 $1/2$ 粒子？
+
+由于
+
+$$
+\sigma_x^2=\sigma_y^2=\sigma_z^2=I,
+$$
+
+所以
+
+$$
+\begin{aligned}
+\hat S^2
+&=\hat S_x^2+\hat S_y^2+\hat S_z^2\\
+&=\frac{\hbar^2}{4}(I+I+I)\\
+&=\frac34\hbar^2 I.
+\end{aligned}
+$$
+
+回顾角动量的一般本征值公式：
+
+$$
+S^2=\hbar^2s(s+1).
+$$
+
+比较得到
+
+$$
+s(s+1)=\frac34.
+$$
+
+取非负解：
+
+$$
+\boxed{s=\frac12.}
+$$
+
+而
+
+$$
+\hat S_z=\frac{\hbar}{2}
+\begin{pmatrix}
+1&0\\0&-1
+\end{pmatrix},
+$$
+
+因此其两个本征值分别为
+
+$$
+S_z=\pm\frac{\hbar}{2}.
+$$
+
+最终得到电子自旋的量子数：
+
+$$
+\boxed{
+s=\frac12,\qquad
+m_s=\pm\frac12.
+}
+$$
+
+注意，电子的自旋量子数 $s$ 固定为 $1/2$，改变的是自旋态及其在选定方向上的投影。
+
+## 3\. 自旋的几何图像：Bloch 球
+
+任意归一化的纯自旋态，去掉不影响物理观测的整体相位后，都可以写成
+
+$$
+|\chi\rangle
+=\cos\frac{\theta}{2}|\uparrow\rangle
++e^{i\phi}\sin\frac{\theta}{2}|\downarrow\rangle.
+$$
+
+其中 $\theta,\phi$ 是描述量子态的两个实参数。
+
+## 交互理解：自旋态与 Bloch 球
+
+
+```{=html}
+<section class="widget" aria-label="Bloch 球交互">
+<div class="widget-info"><strong>动一动，看看自旋态怎么变</strong><p>拖动极角 θ、方位角 φ，观察球面上的状态和两种测量结果的概率。</p></div>
+<div class="bloch-grid"><svg viewBox="0 0 330 285" role="img" aria-label="Bloch 球与自旋矢量"><defs><radialGradient id="ball"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e0f3ef"/></radialGradient><marker id="vtip" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#08796d"/></marker></defs><circle cx="165" cy="139" r="98" fill="url(#ball)" stroke="#81a9a3"/><ellipse cx="165" cy="139" rx="98" ry="40" fill="none" stroke="#87aba6" stroke-dasharray="5 4"/><path d="M165 22v234M63 180l207-84M68 99l190 89" stroke="#94aaa7" stroke-dasharray="4 4"/><g fill="#36514e" font-size="15"><text x="173" y="29">|↑⟩</text><text x="172" y="260">|↓⟩</text><text x="55" y="190">x</text><text x="263" y="195">y</text></g><line id="vec" x1="165" y1="139" x2="111" y2="66" stroke="#08796d" stroke-width="4" marker-end="url(#vtip)"/><circle cx="165" cy="139" r="3.5" fill="#08796d"/></svg>
+<div class="controls">
+<label for="theta">极角 θ <output id="thetaOut" for="theta">60°</output></label><input type="range" id="theta" min="0" max="180" step="5" value="60">
+<label for="phi">方位角 φ <output id="phiOut" for="phi">0°</output></label><input type="range" id="phi" min="0" max="360" step="5" value="0">
+<div class="prob"><span>测得 +ℏ/2</span><b id="up">75%</b><meter id="upbar" min="0" max="1" value=".75" aria-label="测得自旋向上的概率"></meter></div>
+<div class="prob"><span>测得 −ℏ/2</span><b id="down">25%</b><meter id="downbar" min="0" max="1" value=".25" aria-label="测得自旋向下的概率"></meter></div>
+<p class="state" id="spinstate"></p>
+</div></div></section>
+```
+
+建议你操作一下这个 Bloch 球，特别观察三个情况：
+
+| 量子态 | 测量 $S_z$ 的结果 | $\langle S_x\rangle$ |
+|--------|--------|--------|
+| $\theta=0$ | 确定为 $+\hbar/2$ | 0 |
+| $\theta=180^\circ$ | 确定为 $-\hbar/2$ | 0 |
+| $\theta=90^\circ,\phi=0$ | 各有 50% 概率 | $\hbar/2$ |
+
+第三种情况尤其重要：
+
+$$
+|\chi\rangle=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}.
+$$
+
+直接作用 $\hat S_x$：
+
+$$
+\begin{aligned}
+\hat S_x|\chi\rangle
+&=\frac{\hbar}{2\sqrt2}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}\\
+&=\frac{\hbar}{2\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}\\
+&=\frac{\hbar}{2}|\chi\rangle.
+\end{aligned}
+$$
+
+这说明它虽然不是 $\hat S_z$ 的本征态，却是 $\hat S_x$ 的本征态。
+
+**叠加态并不是绝对的概念，而是相对于所选择的基底而言的。**
+
+这里的 Bloch 球以后还会再次出现。当我们学习二能级原子、Rabi 振荡、光学 Bloch 方程时，原子基态与激发态构成的二维空间也可以采用完全相同的数学描述，尽管那时的两能级不一定是真实的电子自旋态。
+
+---
+
+## 4\. 轨道与自旋如何组成完整的电子态？
+
+### 4.1 张量积空间
+
+上一讲只考虑了电子的空间自由度：
+
+$$
+\psi(\mathbf r).
+$$
+
+现在还需要考虑自旋自由度，因此完整的单电子态属于
+
+$$
+\mathcal H=\mathcal H_{\mathrm{orb}}
+\otimes\mathcal H_s.
+$$
+
+例如，一个空间波函数为 $\psi(\mathbf r)$、自旋沿 $z$ 轴向上的电子态，可以写成
+
+$$
+\Psi(\mathbf r)=
+\psi(\mathbf r)|\uparrow\rangle
+=\begin{pmatrix}
+\psi(\mathbf r)\\0
+\end{pmatrix}.
+$$
+
+更一般的态为
+
+$$
+\Psi(\mathbf r)=
+\begin{pmatrix}
+\psi_\uparrow(\mathbf r)\\
+\psi_\downarrow(\mathbf r)
+\end{pmatrix}.
+$$
+
+其归一化条件为
+
+$$
+\int\left(
+|\psi_\uparrow(\mathbf r)|^2+
+|\psi_\downarrow(\mathbf r)|^2
+\right)\mathrm d^3r=1.
+$$
+
+现在考虑固定的 $n,l$。
+
+由于轨道角动量有 $2l+1$ 个不同的投影态，而电子自旋有两个投影态，因此该子空间的维数为
+
+$$
+\boxed{\dim\mathcal H_{nl}=2(2l+1).}
+$$
+
+例如，P 态的 $l=1$，共有六个独立状态：
+
+| mₗ | 与自旋向上组合 | 与自旋向下组合 |
+|:---:|:---:|:---:|
+| −1 | ∣−1, ↑⟩ | ∣−1, ↓⟩ |
+| 0 | ∣0, ↑⟩ | ∣0, ↓⟩ |
+| +1 | ∣+1, ↑⟩ | ∣+1, ↓⟩ |
+
+这六个状态组成一组基底，称为**非耦合表象（uncoupled basis）**：
+
+$$
+|l,m_l\rangle\otimes|s,m_s\rangle.
+$$
+
+但是，一旦轨道与自旋之间存在相互作用，这组基底通常就不再是哈密顿量的本征基底。
+
+我们需要寻找更适合描述实际原子的量子数。
+
+## 5\. 总角动量与角动量加法
+
+### 5.1 定义总角动量
+
+定义电子总角动量：
+
+$$
+\boxed{\hat{\mathbf J}
+=\hat{\mathbf L}+\hat{\mathbf S}.}
+$$
+
+由于轨道算符和自旋算符作用于不同的自由度，
+
+$$
+[\hat L_i,\hat S_j]=0.
+$$
+
+因此
+
+$$
+\begin{aligned}
+[\hat J_x,\hat J_y]
+&=[\hat L_x+\hat S_x,\hat L_y+\hat S_y]\\
+&=[\hat L_x,\hat L_y]+[\hat S_x,\hat S_y]\\
+&=i\hbar(\hat L_z+\hat S_z)\\
+&=i\hbar\hat J_z.
+\end{aligned}
+$$
+
+所以总角动量同样满足角动量代数，其本征方程为
+
+$$
+\hat J^2|j,m_j\rangle
+=\hbar^2j(j+1)|j,m_j\rangle,
+$$
+
+$$
+\hat J_z|j,m_j\rangle
+=\hbar m_j|j,m_j\rangle.
+$$
+
+角动量加法定理告诉我们：
+
+$$
+j=|l-s|,|l-s|+1,\ldots,l+s.
+$$
+
+对于电子，$s=1/2$，因此
+
+$$
+\boxed{
+j=l+\frac12
+\quad\text{或}\quad
+j=l-\frac12
+}
+$$
+
+其中第二种情况要求 $l\geq1$。
+
+这正是原子态名称中分数下标的来源。
+
+轨道角动量与自旋耦合后的总角动量分类。此图只表示态的分类，不表示实际能量高低。
+
+| 轨道态 | $l$ | 允许的 $j$ | 耦合后的状态 |
+|--------|--------|--------|--------|
+| S | 0 | 1/2 | $S_{1/2}$ |
+| P | 1 | 1/2、3/2 | $P_{1/2},P_{3/2}$ |
+| D | 2 | 3/2、5/2 | $D_{3/2},D_{5/2}$ |
+| F | 3 | 5/2、7/2 | $F_{5/2},F_{7/2}$ |
+
+### 5.2 耦合之后，状态数有没有改变？
+
+## 交互理解：角动量耦合与简并度
+
+
+```{=html}
+<section class="widget" aria-label="角动量耦合交互"><div class="widget-info"><strong>切换轨道，数一数态</strong><p>改变表象，只改变分组，不改变总态数。</p></div>
+<div class="choices" aria-label="轨道类型"><button type="button" data-l="0" aria-pressed="false">S 态</button><button type="button" data-l="1" aria-pressed="true">P 态</button><button type="button" data-l="2" aria-pressed="false">D 态</button><button type="button" data-l="3" aria-pressed="false">F 态</button></div>
+<div class="groups" aria-live="polite" id="groups"></div>
+</section>
+```
+
+例如 P 态：
+
+$$
+\underbrace{3\times2}_{\text{非耦合表象}}
+=\underbrace{4+2}_{\text{耦合表象}}.
+$$
+
+角动量耦合没有创造或消灭量子态，只是改变了描述这些量子态的方式。
+
+用线性代数的语言来说，就是对同一个六维空间进行基底变换。
+
+## 6\. 自旋—轨道耦合：为什么能级真的会分裂？
+
+到目前为止，我们只是重新组织了量子态。要让 $P_{1/2}$ 和 $P_{3/2}$ 具有不同的能量，还必须引入相互作用。
+
+### 6.1 自旋—轨道相互作用的物理来源
+
+
+
+在电子的瞬时静止参考系中，原子核产生的电场经过洛伦兹变换后会出现磁场分量。电子具有与自旋相关的磁矩，因此会与这个有效磁场发生相互作用。
+
+考虑相对论修正及 Thomas 进动后，对于中心势 $V(r)$，自旋—轨道耦合项为
+
+$$
+\boxed{
+\hat H_{\mathrm{SO}}
+=\frac{1}{2m_e^2c^2r}
+\frac{\mathrm dV}{\mathrm dr}
+\hat{\mathbf L}\cdot\hat{\mathbf S}.
+}
+$$
+
+其中 $m_e$ 为电子质量，$c$ 为光速，$V(r)$ 为电子的中心势能。
+
+这一公式的完整相对论推导今天不展开。当前需要理解的是其算符结构：
+
+$$
+\hat H_{\mathrm{SO}}\propto
+\hat{\mathbf L}\cdot\hat{\mathbf S}.
+$$
+
+在固定 $n,l$ 的中心场子空间内，采用一阶微扰近似，对径向部分取期望值，可以写成有效哈密顿量
+
+$$
+\boxed{
+\hat H_{\mathrm{SO}}^{\mathrm{eff}}
+=\frac{A_{nl}}{\hbar^2}
+\hat{\mathbf L}\cdot\hat{\mathbf S}.
+}
+$$
+
+这里 $A_{nl}$ 是具有能量量纲的自旋—轨道耦合常数。
+
+### 6.2 一个非常重要的算符恒等式
+
+由于
+
+$$
+\hat{\mathbf J}
+=\hat{\mathbf L}+\hat{\mathbf S},
+$$
+
+两边平方：
+
+$$
+\hat J^2
+=\hat L^2+\hat S^2
++2\hat{\mathbf L}\cdot\hat{\mathbf S}.
+$$
+
+因此
+
+$$
+\boxed{
+\hat{\mathbf L}\cdot\hat{\mathbf S}
+=\frac12(\hat J^2-\hat L^2-\hat S^2).
+}
+$$
+
+这个恒等式非常有用。
+
+原来难以直接求本征值的 $\hat{\mathbf L}\cdot\hat{\mathbf S}$，现在可以用三个具有已知本征值的角动量平方算符表示。
+
+代入有效哈密顿量：
+
+$$
+\hat H_{\mathrm{SO}}^{\mathrm{eff}}
+=\frac{A_{nl}}{2\hbar^2}
+(\hat J^2-\hat L^2-\hat S^2).
+$$
+
+作用于共同本征态 $|n,l,s,j,m_j\rangle$，得到能量修正：
+
+$$
+\boxed{
+\Delta E_j
+=\frac{A_{nl}}2
+[j(j+1)-l(l+1)-s(s+1)].
+}
+$$
+
+这就是今天最重要的结果。
+
+### 6.3 实际计算 P 态的精细结构分裂
+
+对于 P 态：
+
+$$
+l=1,\qquad s=\frac12.
+$$
+
+第一种情况：
+
+$$
+j=\frac32.
+$$
+
+代入：
+
+$$
+\begin{aligned}
+\Delta E_{3/2}
+&=\frac A2\left[
+\frac32\frac52-1\times2
+-\frac12\frac32
+\right]\\
+&=\frac A2
+\left(\frac{15}{4}-2-\frac34\right)\\
+&=\boxed{\frac A2}.
+\end{aligned}
+$$
+
+第二种情况：
+
+$$
+j=\frac12.
+$$
+
+同理：
+
+$$
+\begin{aligned}
+\Delta E_{1/2}
+&=\frac A2
+\left(\frac34-2-\frac34\right)\\
+&=\boxed{-A}.
+\end{aligned}
+$$
+
+两个能级的能量差为
+
+$$
+\boxed{
+E_{3/2}-E_{1/2}=\frac32A.
+}
+$$
+
+![P 态精细结构分裂](assets/figure-2.svg){width="340px"}
+
+取 A 为正值时的自旋—轨道耦合能级分裂。这里忽略其他相对论修正及超精细相互作用。
+
+现在你应该能理解：同一个轨道态为什么会出现不同的 $j$ 值，以及这些不同的 $j$ 值为什么会对应不同的能量。
+
+### 6.4 推广到任意 $l$
+
+对于 $s=1/2$，可以进一步化简得到
+
+$$
+\boxed{
+\Delta E_{l+1/2}=\frac{A_{nl}l}{2}
+}
+$$
+
+以及
+
+$$
+\boxed{
+\Delta E_{l-1/2}=-\frac{A_{nl}(l+1)}2.
+}
+$$
+
+所以精细结构分裂为
+
+$$
+\boxed{
+\Delta E_{\mathrm{FS}}
+=A_{nl}\left(l+\frac12\right).
+}
+$$
+
+注意 $A_{nl}$ 本身也依赖于 $n,l$，因此不能仅凭这个公式认为实际精细结构分裂一定随 $l$ 增大而增大。
+
+---
+
+## 7\. 与热里德堡实验直接相关的三个问题
+
+### 7.1 如何读懂里德堡能级的名称？
+
+假设论文中使用的是
+
+$$
+60D_{5/2}.
+$$
+
+现在你已经能够读懂其中的电子量子数：
+
+$$
+\begin{aligned}
+n&=60,\\
+l&=2,\\
+s&=\frac12,\\
+j&=\frac52.
+\end{aligned}
+$$
+
+总角动量投影允许取值为
+
+$$
+m_j=-\frac52,-\frac32,-\frac12,
+\frac12,\frac32,\frac52.
+$$
+
+因此，即使实验论文中只画了一条 $60D_{5/2}$ 能级线，在不考虑核自旋时，这条线实际上仍包含六个磁子能级。
+
+| −5/2 | −3/2 | −1/2 | +1/2 | +3/2 | +5/2 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+
+六个 mⱼ 子态的展开示意。无外场且忽略超精细相互作用时，它们具有相同的能量，图中纵向间隔仅用于区分状态。
+
+### 7.2 为什么实验需要注意激光偏振？
+
+不同的激光偏振对应不同的角动量投影传递。
+
+以选定的量子化轴为参考，电偶极跃迁的磁量子数选择定则为：
+
+![π 偏振示意](assets/figure-3.svg){width="90px"}
+
+π 偏振
+
+$$
+\Delta m=0
+$$
+
+![σ⁺ 偏振示意](assets/figure-4.svg){width="90px"}
+
+σ⁺ 偏振
+
+$$
+\Delta m=+1
+$$
+
+![σ⁻ 偏振示意](assets/figure-5.svg){width="90px"}
+
+σ⁻ 偏振
+
+$$
+\Delta m=-1
+$$
+
+偏振分量的示意。σ⁺、σ⁻ 的物理定义以相对于量子化轴的角动量投影为准，不能仅凭观察到的旋转方向判断。
+
+例如，暂时忽略核自旋，从
+
+$$
+|5S_{1/2},m_j=+1/2\rangle
+$$
+
+出发，采用 $\sigma^+$ 探测光，可以激发到
+
+$$
+|5P_{3/2},m_j=+3/2\rangle.
+$$
+
+如果耦合光也提供 $+\hbar$ 的角动量投影，则进一步激发至
+
+$$
+|nD_{5/2},m_j=+5/2\rangle.
+$$
+
+这是一条典型的最大投影态（stretched state）激发路径的简化示例。实际热铷原子实验还需要考虑核自旋、超精细结构、光抽运以及两束光传播方向。
+
+### 7.3 为什么这些细节可能影响双稳与随机切换？
+
+本节以热原子系综的 EIT 透射及其双稳切换动力学为例。
+
+后续我们会引入 Rabi 频率：
+
+$$
+\Omega_{eg}
+=-\frac{\langle e|
+\hat{\mathbf d}\cdot\mathbf E_0
+|g\rangle}{\hbar},
+$$
+
+其中 $\hat{\mathbf d}$ 是电偶极矩算符，$\mathbf E_0$ 是激光电场的复振幅，采用峰值电场的常用定义。
+
+即使激光功率不变，不同磁子能级之间的跃迁矩阵元也可能不同。因此，有效 Rabi 频率可能随着原子布居分布、激光偏振等因素发生变化。
+
+激光偏振、磁场及光抽运
+
+磁子能级布居与有效跃迁强度
+
+EIT 响应与里德堡态布居
+
+非线性响应与切换统计可能改变
+
+这里有一个值得记住的科研判断：如果以后发现双稳切换的驻留时间分布偏离指数分布，原子内部未被直接观测的自由度及其缓慢布居演化，也可能成为需要检验的替代解释。
+
+但这只是可能的物理机制，今天的理论不能证明它在某套装置中实际存在，更不能据此认定存在非马尔可夫效应。
+
+---
+
+## 8\. 今日理解检验
+
+**问题 1 · 概念题**
+
+考虑一个 D 态电子，忽略核自旋。引入自旋—轨道耦合后，下列哪项正确？
+
+
+
+```{=html}
+<fieldset id="spin-quiz" class="widget quiz"><legend>选择一项</legend><label><input type="radio" name="spin-answer" value="A"> A. 产生 j = 2 和 j = 3 两种能级，共 12 个态。</label><label><input type="radio" name="spin-answer" value="B"> B. 产生 j = 3/2 和 j = 5/2 两种能级，共 10 个态。</label><label><input type="radio" name="spin-answer" value="C"> C. 产生 j = 3/2 和 j = 5/2 两种能级，共 8 个态。</label><label><input type="radio" name="spin-answer" value="D"> D. 自旋—轨道耦合使电子的自旋量子数发生改变。</label><button type="button" id="quiz-check">检查答案</button><p id="quiz-result" role="status"></p></fieldset>
+```
+
+
+
+**问题 2 · 计算推导题**
+
+对于一个 $nD$ 里德堡态，假设其有效自旋—轨道耦合哈密顿量为
+
+$$
+\hat H_{\mathrm{SO}}
+=\frac{A}{\hbar^2}
+\hat{\mathbf L}\cdot\hat{\mathbf S}.
+$$
+
+已知 $A/h=40\ \mathrm{MHz}$，其中 $h$ 为普朗克常数。求：
+
+（1）两个精细结构能级的能量修正。
+
+（2）两个能级之间的频率间隔。
+
+（3）验证考虑简并度后的能量修正加权平均值为零。
+
+40 MHz 为教学假设参数，不是某个实际里德堡态的测量值。
+
+```{=html}
+<div class="answers"><details><summary>看答案 · 概念题</summary><p><strong>选 B。</strong> D 态 l = 2，所以 j = 3/2 或 5/2。态数分别为 4 和 6，总数仍为 10。</p></details><details><summary>看答案 · 计算推导题</summary><p>把 l = 2、s = 1/2 代入本讲的能量公式。j = 5/2 得 ΔE = A，j = 3/2 得 ΔE = −3A/2。因此 ΔE/h 分别为 +40 MHz、−60 MHz，频率间隔为 100 MHz。加权和是 6 × 40 + 4 × (−60) = 0。</p></details></div>
+```
+
+
+
+## 9\. 推荐阅读材料
+
+
+
+**Griffiths — Introduction to Quantum Mechanics**
+
+第三版，第 4 章 §4.4 Spin，重点阅读自旋 $1/2$、Pauli 矩阵和角动量加法。精细结构部分可参考第 7 章 §7.3。
+
+今天不要求完成全部习题。
+
+---
+
+
+
+**Daniel A. Steck — Rubidium 87 D Line Data**
+
+这是进行铷原子光谱实验非常实用的参数资料。重点查看 D1、D2 跃迁、精细结构及能级图。以后计算 Rabi 频率和跃迁矩阵元时还会用到。
+
+[免费 PDF](https://steck.us/alkalidata/rubidium87numbers.pdf)
+
+对于贯穿课程的 Carr 等人的论文 *Nonequilibrium Phase Transition in a Dilute Rydberg Ensemble*，今天可以再次查看其实验描述，尝试独立解读文中里德堡能级的 $n,l,j$ 标记。
+
+[论文 DOI：10.1103/PhysRevLett.111.113901](https://doi.org/10.1103/PhysRevLett.111.113901)
+
+
+
+---
+
+## 10\. 本讲知识总结
+
+电子自旋
+
+$$
+\hat{\mathbf S}=\frac{\hbar}{2}\boldsymbol\sigma,
+\qquad s=\frac12
+$$
+
+---
+
+总角动量
+
+$$
+\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}
+$$
+
+$$
+j=l\pm\frac12
+$$
+
+---
+
+自旋—轨道耦合恒等式
+
+$$
+\hat{\mathbf L}\cdot\hat{\mathbf S}
+=\frac12(\hat J^2-\hat L^2-\hat S^2)
+$$
+
+---
+
+精细结构能量修正
+
+$$
+\Delta E_j=\frac A2
+[j(j+1)-l(l+1)-s(s+1)]
+$$
+
+---
+
+磁子能级简并度
+
+$$
+g_j=2j+1
+$$
+
+**今天真正需要掌握的逻辑：** 自旋为电子增加了一个二维量子自由度，自旋与轨道角动量可以通过基底变换组成总角动量态，而自旋—轨道相互作用使不同总角动量态具有不同的能量。
+
+本讲暂时直接使用了角动量加法定理，没有完整推导 Clebsch–Gordan 系数；自旋—轨道耦合的相对论来源也只作物理解释。这是为了控制学习量，优先建立与原子光谱实验有关的理论框架。
+
+**下一讲：氢原子径向方程与里德堡波函数。** 我们将接着第一讲的径向薛定谔方程，理解束缚态能量如何量子化，并推导为什么里德堡原子的特征空间尺度正比于 $n^2$，而相邻能级间隔正比于 $n^{-3}$。

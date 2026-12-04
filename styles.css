@@ -1,0 +1,16 @@
+main p {line-height:1.78}
+.widget {border:1px solid #bad8d2;border-radius:15px;padding:1.15rem;background:#f1f8f6;margin:1rem 0 1.4rem}
+.widget-info p {margin:.2em 0 .75em;color:#526461}
+.bloch-grid,.groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:center}
+.bloch-grid svg {width:100%;max-height:285px}
+.controls label,.prob {display:flex;justify-content:space-between;flex-wrap:wrap}
+.controls input,.prob meter {width:100%;accent-color:#08796d}
+.state {overflow-wrap:anywhere;font-size:.91rem}
+.choices {display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem}
+.choices button,.quiz button {border:1px solid #81ada7;background:#fff;border-radius:.5rem;padding:.38rem .7rem;color:#08675d}
+.choices button[aria-pressed="true"] {background:#08796d;color:#fff}
+.groups>div,.answers details {border:1px solid #dce8e4;background:#fff;padding:.55rem .8rem;border-radius:.6rem}
+.answers details {margin:.5rem 0}.answers summary{cursor:pointer;color:#08796d}
+.quiz label{display:block;margin:.4rem 0}.quiz button{margin-top:.4rem}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+@media(max-width:560px){.bloch-grid,.groups{grid-template-columns:1fr}}

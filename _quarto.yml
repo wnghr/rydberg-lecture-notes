@@ -1,0 +1,22 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - assets/lesson.js
+book:
+  title: "里德堡原子物理"
+  chapters:
+    - index.qmd
+    - lesson-02.qmd
+lang: zh-CN
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    code-copy: true
+    code-fold: true
+    html-math-method: katex
+    include-after-body: after.html
+execute:
+  enabled: false
