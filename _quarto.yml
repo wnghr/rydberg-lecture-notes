@@ -8,6 +8,9 @@ book:
   chapters:
     - index.qmd
     - lesson-02.qmd
+    - part: "科研情报简报"
+      chapters:
+        - brief-07.qmd
 lang: zh-CN
 format:
   html:
