@@ -3,6 +3,8 @@ project:
   output-dir: _book
   resources:
     - assets/lesson.js
+    - editions/lesson-01.html
+    - editions/lesson-02.html
 book:
   title: "里德堡原子物理"
   chapters:
